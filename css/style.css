@@ -1,0 +1,97 @@
+/* LUXORA: a fixed showroom; every section is a panel over one stage */
+/* 1. Tokens */
+:root{--ink:#201a15;--bone:#ece6dc;--brass:#b98d52;--wall:#F6F1EA;
+--glass:rgb(236 230 220/.74);--line:rgb(255 255 255/.45);--shadow:0 30px 70px -20px rgb(20 12 6/.5);
+--r:24px;--ease:cubic-bezier(.16,1,.3,1);--serif:'Playfair Display',serif;--dock:148px}
+/* 2. Base */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font:400 14px/1.6 Inter,sans-serif;color:var(--ink);background:var(--ink)}
+a{color:inherit;text-decoration:none}ul{list-style:none}img{max-width:100%}
+button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+/* 3. Reusable components */
+.header,.product-card,.room-wrapper,.floating-card,.ai-panel,.cart-panel,.studio-panel,.command-center,.modal-container{background:var(--glass);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--line);box-shadow:var(--shadow)}
+.primary-btn,.secondary-btn,.quote-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:99px;font-weight:500;transition:.5s var(--ease)}
+.primary-btn,.quote-btn{background:var(--ink);color:var(--bone)}
+.primary-btn:hover,.quote-btn:hover{background:var(--brass);color:var(--ink)}
+.secondary-btn{border:1px solid currentColor}.secondary-btn:hover{background:var(--bone);color:var(--ink)}
+.icon-btn,.ai-close,.cart-close,.studio-close,.close-modal{position:relative;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font-size:18px;transition:.4s var(--ease)}
+.icon-btn:hover,.ai-close:hover,.cart-close:hover,.studio-close:hover,.close-modal:hover,.icon-btn.liked{background:var(--ink);color:var(--bone)}
+/* 4. Header and dock navigation */
+.header{position:fixed;z-index:10;inset:10px 10px auto;height:58px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px}
+.logo{font:600 18px var(--serif);letter-spacing:.12em}.logo span{font-size:9px;vertical-align:top}
+.nav-right{display:flex;align-items:center}.quote-btn{display:none}
+.cart span{position:absolute;top:2px;right:0;min-width:16px;border-radius:9px;background:var(--brass);font:600 10px/16px Inter}
+/* The header's backdrop filter would trap a fixed child, so it is removed on mobile */
+.header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bone)}
+.navbar{position:fixed;left:10px;right:10px;bottom:10px;border-radius:99px;background:var(--ink);color:var(--bone);padding:5px}
+.nav-menu{display:flex;justify-content:space-between}
+.nav-menu a{display:flex;gap:4px;padding:9px 11px;border-radius:99px;font-size:12px;transition:.5s var(--ease)}
+.nav-menu i{display:none}.nav-menu a.active{background:var(--bone);color:var(--ink)}
+/* 5. Stage and hotspots */
+.showroom,.showroom-image{position:fixed;inset:0;overflow:hidden}
+.showroom-image{background:radial-gradient(circle at 70% 30%,#c9a77c,#5a4534 45%,#201a15)}
+.showroom-image img{width:100%;height:100%;object-fit:cover;scale:1.06;transition:opacity .6s,filter 1s,transform .8s var(--ease)}
+.showroom-image::before,.showroom-image::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:1s}
+.showroom-image::before{top:65%;background:linear-gradient(transparent,var(--floor,transparent));opacity:.6}
+.showroom-image::after{background:linear-gradient(transparent 35%,rgb(20 13 8/.8)),var(--wall);background-blend-mode:multiply;mix-blend-mode:multiply;opacity:.8}
+.hotspot{position:absolute;z-index:2;width:38px;height:38px;margin:-19px;border-radius:50%;background:var(--glass);font-size:22px;left:var(--x);top:var(--y);transition:left 1s var(--ease),top 1s var(--ease),scale .4s,translate .3s}
+.hotspot:hover{scale:1.25}.hotspot-1{--x:51%;--y:39%}.hotspot-2{--x:67%;--y:63%}.hotspot-3{--x:75%;--y:27%}
+.floating-card{display:none}
+/* 6. Editorial headline */
+.hero,.product-card,.command-center{transition:opacity .7s var(--ease),transform .9s var(--ease),visibility .7s}
+.hero{position:fixed;z-index:2;left:20px;right:20px;bottom:var(--dock);color:var(--bone);pointer-events:none}
+.hero-content{max-width:620px;pointer-events:auto}
+.hero-tag{font-size:11px;color:#e5c99f}
+h1{font-size:clamp(44px,7.5vw,112px);letter-spacing:-.035em;margin:6px 0 12px}
+.hero p{max-width:44ch}.hero-buttons{display:flex;gap:8px;margin-top:16px}
+.hero-stats{display:none;gap:40px;margin-top:32px}.stat span{font-size:12px;opacity:.75}
+/* 7. Room switcher */
+.room-selector{position:fixed;z-index:4;left:10px;right:10px;bottom:70px}
+.room-wrapper{display:grid;grid-template-columns:repeat(5,1fr);border-radius:var(--r);padding:5px}
+.room-btn{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:19px;font-size:10px;transition:.5s var(--ease)}
+.room-btn i{font-size:18px}.room-btn:hover{transform:translateY(-3px)}.room-btn.active{background:var(--ink);color:var(--bone)}
+/* 8. Product sheet and dashboard views */
+.product-card,.command-center{position:fixed;z-index:3;left:10px;right:10px;bottom:var(--dock);max-height:calc(100dvh - var(--dock) - 80px);overflow:auto;border-radius:var(--r);padding:24px;opacity:0;visibility:hidden;transform:translateY(40px)}
+.product-tag,.modal-tag{font-size:11px;color:#7a5626}
+.product-card h2{font-size:32px;margin:6px 0}
+.product-price,.modal-price,.command-header,.summary-row,.ai-header,.cart-header,.studio-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.product-price,.modal-price{margin:14px 0}.product-price h3,.modal-price h3{font-size:28px}
+.color-options,.wall-colors{display:flex;gap:10px;margin:8px 0 16px}
+.color,.wall{width:30px;height:30px;border-radius:50%;background:var(--c);border:1px solid #0003;cursor:pointer;transition:.3s}
+.color.active,.wall.active{box-shadow:0 0 0 3px var(--bone),0 0 0 5px var(--brass)}
+.cream{--c:#e8dcc6}.brown{--c:#6b4630}.black{--c:#1c1b1a}.gray{--c:#8d8b86}
+.product-actions,.modal-actions{display:flex;gap:10px;flex-wrap:wrap}.product-actions .primary-btn{flex:1}
+.status{color:#346b46}
+.command-grid{display:grid;grid-template-columns:repeat(2,1fr);margin-top:14px}
+.command-card{padding:16px 8px;border-top:1px solid #0002;transition:.4s}.command-card:hover{background:#fff8}
+.command-card i{font-size:22px;color:#7a5626}.command-card h3{font:400 12px Inter;margin-top:8px}.command-card p{font:500 22px var(--serif)}
+[data-view=products] .product-card,[data-view=about] .command-center{opacity:1;visibility:visible;transform:none}
+[data-view=rooms] .hero,[data-view=products] .hero,[data-view=about] .hero,[data-view=design] .hero{opacity:0;visibility:hidden;transform:translateY(30px)}
+/* 9. Drawers */
+.ai-panel,.cart-panel,.studio-panel{position:fixed;z-index:20;top:10px;bottom:10px;right:10px;width:min(390px,calc(100% - 20px));border-radius:var(--r);padding:20px;overflow:auto;visibility:hidden;transform:translateX(110%);transition:transform .8s var(--ease),visibility .8s}
+.ai-panel.open,.cart-panel.open,.studio-panel.open{visibility:visible;transform:none}
+.ai-logo,.ai-message,.ai-chat,.cart-item,.quantity{display:flex;align-items:center;gap:10px}
+.ai-logo>i{font-size:28px;color:var(--brass)}
+.ai-message{align-items:flex-start;margin:18px 0;padding:14px;border-radius:18px;background:#fff9}
+.ai-message.user{background:var(--ink);color:var(--bone);margin-left:40px}
+.ai-suggestions,.floor-options,.lighting-options,.style-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.suggestion,.floor-btn,.light-btn,.style-grid button{padding:11px;border:1px solid #0002;border-radius:14px;transition:.4s var(--ease)}
+.suggestion:hover,.floor-btn.active,.light-btn.active,.style-grid button.active{background:var(--ink);color:var(--bone)}
+.ai-chat{margin-top:16px;background:#fff;border-radius:99px;padding:5px 5px 5px 16px}.ai-chat input{flex:1;min-width:0;outline:0}.ai-chat button{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bone)}
+.cart-item{padding:16px 0;border-bottom:1px solid #0002}.cart-item img{width:68px;height:68px;object-fit:cover;border-radius:14px;background:#d6cab8}
+.cart-details{flex:1}.quantity button{width:26px;height:26px;border-radius:50%;background:#fff}
+.cart-summary{margin-top:20px}.summary-row{padding:4px 0}.checkout-btn,.studio-btn{width:100%;margin-top:14px}
+.studio-section{margin:22px 0}.studio-section h4{margin-bottom:8px}
+.ai-toggle,.studio-toggle{position:fixed;z-index:11;right:14px;top:80px;width:46px;height:46px;border-radius:50%;background:var(--glass);font-size:20px}.studio-toggle{top:134px}
+/* 10. Modal */
+.product-modal{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:14px;background:rgb(20 13 8/.6);opacity:0;visibility:hidden;transition:.5s}
+.product-modal.open{opacity:1;visibility:visible}
+.modal-container{position:relative;display:grid;width:min(900px,100%);max-height:100%;overflow:auto;border-radius:var(--r);background:var(--bone);transform:translateY(50px) scale(.94);transition:.8s var(--ease)}
+.open .modal-container{transform:none}.close-modal{position:absolute;right:10px;top:10px;background:var(--bone);z-index:1}
+.modal-image img{width:100%;height:100%;min-height:200px;max-height:520px;object-fit:cover;background:#d6cab8}.modal-content{padding:28px}.modal-rating{margin-top:14px;color:#7a5626}
+/* 11. JS-created cursor and toast */
+.cursor{position:fixed;z-index:99;left:0;top:0;width:28px;height:28px;margin:-14px;border:1px solid #fff;border-radius:50%;pointer-events:none;mix-blend-mode:difference;transition:scale .3s}.cursor.big{scale:1.8}
+.toast{position:fixed;z-index:40;top:80px;left:50%;translate:-50% 0;padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bone);opacity:0;pointer-events:none;transition:.4s;white-space:nowrap}.toast.show{opacity:1}

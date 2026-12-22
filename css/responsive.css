@@ -1,0 +1,29 @@
+/* Mobile is the default in style.css; these enhance larger screens */
+@media (min-width:640px){.modal-container{grid-template-columns:1fr 1fr}.command-grid{grid-template-columns:repeat(4,1fr)}.hero,.product-card{right:auto;width:520px}}
+@media (min-width:960px){
+:root{--dock:118px}
+.header{inset:18px 24px auto;height:66px;background:var(--glass)}
+.navbar{position:static;background:none;color:inherit}.nav-menu{gap:4px}.nav-menu i{display:inline}.nav-menu a.active{background:var(--ink);color:var(--bone)}
+.quote-btn{display:inline-flex;margin-left:8px}
+.hero{left:48px;width:640px}.hero-stats{display:flex}
+.room-selector{left:50%;right:auto;width:560px;translate:-50% 0;bottom:20px}
+.product-card{left:auto;right:96px;width:390px;bottom:var(--dock)}
+.command-center{left:8%;right:8%;bottom:auto;top:110px}
+.floating-card{display:block;position:absolute;z-index:2;right:96px;top:110px;width:250px;padding:18px;border-radius:var(--r)}
+[data-view=products] .floating-card,[data-view=about] .floating-card{display:none}
+.ai-toggle,.studio-toggle{right:28px;top:110px}.studio-toggle{top:166px}
+}
+@media (max-height:760px){.hero-stats,.hero p{display:none}h1{font-size:clamp(36px,9vh,70px)}}
+@media (pointer:fine){body.has-cursor,.has-cursor button,.has-cursor a,.has-cursor .color,.has-cursor .wall{cursor:none}}
+
+/* Layout fixes and composition */
+.showroom-image img{object-position:65% 50%}
+.hero .primary-btn{background:var(--bone);color:var(--ink)}.hero .primary-btn:hover{background:var(--brass)}
+h1{font-size:clamp(40px,min(11vw,9.5vh),104px)}
+@media (max-width:959px){.hotspot-1{left:14%!important;top:30%!important}.hotspot-2{left:62%!important;top:38%!important}.hotspot-3{left:42%!important;top:20%!important}}
+@media (min-width:960px){
+.hero{width:min(680px,46vw)}h1{font-size:clamp(48px,min(5.6vw,11vh),104px)}
+.showroom-image img{object-position:center}
+.showroom-image::after{background:linear-gradient(90deg,rgb(20 13 8/.85) 15%,transparent 60%),var(--wall)}
+.floating-card{top:auto;bottom:110px;right:28px}
+}
